@@ -24,14 +24,14 @@ public class PatientService {
     public List<Patient> getAllPatients() {
         return patientRepository.findAll();
     }
-//    public boolean deletePatient(Long id) {
-//        Optional<Patient> patientOptional = patientRepository.findById(id);
-//
-//        if (patientOptional.isPresent()) {
-//            patientRepository.deleteById(id);
-//            return true;
-//        } else {
-//            return false;
-//        }
-//    }
+    public boolean deletePatient(Long id) {
+        Optional<Patient> patientOptional = patientRepository.findById(id);
+
+        if (patientOptional.isPresent()) {
+            patientRepository.deleteById(id);
+            return true;
+        } else {
+            return false;
+        }
+    }
 }
