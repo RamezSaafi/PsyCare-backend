@@ -1,5 +1,6 @@
 package com.proxym_it.healthcarecenter.Services;
 
+import com.proxym_it.healthcarecenter.Model.Patient;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
@@ -14,6 +15,7 @@ import java.security.Key;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 import java.util.function.Function;
 
 
@@ -33,19 +35,20 @@ public class JwtService {
     }
     public String generateToken(
             Map<String, Object> extraClaims,
-            UserDetails userDetails
+           Patient userDetails
     ){
+        extraClaims.put("email", userDetails.getEmail());
+        extraClaims.put("username", userDetails.getUsername());
 
         return Jwts
                 .builder()
                 .setClaims(extraClaims)
-                .setSubject(userDetails.getUsername())
                 .setIssuedAt(new Date(System.currentTimeMillis()))
-                .setExpiration(new Date(System.currentTimeMillis()+ Integer.parseInt(exp_time)))
+                .setExpiration(new Date(System.currentTimeMillis() + Integer.parseInt(exp_time.trim())))
                 .signWith(getSignInKey(), SignatureAlgorithm.HS256)
                 .compact();
     }
-    public String generateToken(UserDetails userDetails){
+    public String generateToken(Patient userDetails){
         return generateToken(new HashMap<>(),userDetails);
     }
     public boolean isTokenValid(String token, UserDetails userDetails){
