@@ -1,5 +1,6 @@
 package com.proxym_it.healthcarecenter.Controllers;
 
+import com.proxym_it.healthcarecenter.Util.Role;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -14,4 +15,6 @@ public class RegisterRequest {
     private String email;
     private String phoneNum;
     private String password;
+    private Role role;
+    private byte[] profilePic;
 }

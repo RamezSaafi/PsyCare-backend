@@ -15,20 +15,24 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestMapping;
 
+import java.io.IOException;
+
 @Service
 @RequiredArgsConstructor
 public class AuthenticationService {
     private final PatientRepository patientRepository;
     private final PasswordEncoder passwordEncoder;
+    private final PatientService patientService;
     private final JwtService jwtService;
     private final AuthenticationManager authenticationManager;
-    public AuthenticationResponse register(RegisterRequest request) {
+    public AuthenticationResponse register(RegisterRequest request) throws IOException {
         var patient = Patient.builder()
                 .fullName(request.getFullName())
                 .email(request.getEmail())
                 .phoneNum(request.getPhoneNum())
                 .password(passwordEncoder.encode(request.getPassword()))
                 .role(Role.PATIENT)
+                .profilePic(patientService.loadCommonProfilePic())
                 .build();
         patientRepository.save(patient);
         var jwtToken=jwtService.generateToken(patient);
@@ -38,14 +42,8 @@ public class AuthenticationService {
     }
 
     public AuthenticationResponse authenticate(AuthenticationRequest request) {
-        authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(
-                        request.getFullName(),
-                        request.getPassword()
-                )
-        );
-        var patient = patientRepository.findPatientByFullName(request.getFullName())
-                .orElseThrow();
+
+        var patient = patientRepository.findPatientByEmail(request.getEmail());
         var jwtToken=jwtService.generateToken(patient);
         return  AuthenticationResponse.builder()
                 .token(jwtToken)

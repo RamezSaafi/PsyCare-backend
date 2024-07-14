@@ -26,7 +26,7 @@ public class JwtService {
     @Value("${jwt.expiration}")
     private String exp_time;
 
-    public String extractFullName(String token){
+    public String extractEmail(String token){
         return extractClaim(token, Claims::getSubject);
     }
     public <T> T extractClaim(String token , Function<Claims,T> claimsResolver){
@@ -35,10 +35,10 @@ public class JwtService {
     }
     public String generateToken(
             Map<String, Object> extraClaims,
-           Patient userDetails
+           Patient patient
     ){
-        extraClaims.put("email", userDetails.getEmail());
-        extraClaims.put("username", userDetails.getUsername());
+        extraClaims.put("email", patient.getEmail());
+        extraClaims.put("username", patient.getUsername());
 
         return Jwts
                 .builder()
@@ -48,12 +48,12 @@ public class JwtService {
                 .signWith(getSignInKey(), SignatureAlgorithm.HS256)
                 .compact();
     }
-    public String generateToken(Patient userDetails){
-        return generateToken(new HashMap<>(),userDetails);
+    public String generateToken(Patient patient){
+        return generateToken(new HashMap<>(),patient);
     }
     public boolean isTokenValid(String token, UserDetails userDetails){
-        final String fullName = extractFullName(token);
-        return (fullName.equals(userDetails.getUsername()) && !isTokenExpired(token));
+        final String email = extractEmail(token);
+        return (email.equals(userDetails.getUsername()) && !isTokenExpired(token));
     }
 
     private boolean isTokenExpired(String token) {

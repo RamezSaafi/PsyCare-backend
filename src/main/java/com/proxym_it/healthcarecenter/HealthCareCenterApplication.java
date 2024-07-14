@@ -28,7 +28,7 @@ public class HealthCareCenterApplication implements CommandLineRunner {
 
 	@Override
 	public void run(String... args) throws Exception {
-//		patientRepository.save(new Patient(null,"Ramez Saafi3","saafiramez2@gmail.com","+21650398380",Date.valueOf(LocalDate.of(2002,6,13)),passwordEncoder.encode("12345"),"Male",Role.PATIENT, null));
+//	patientRepository.save(new Patient(null,"Ramez Saafi3","saafiramez2@gmail.com","+21650398380",Date.valueOf(LocalDate.of(2002,6,13)),passwordEncoder.encode("12345"),"Male",Role.PATIENT, null));
 
 	}
 }
