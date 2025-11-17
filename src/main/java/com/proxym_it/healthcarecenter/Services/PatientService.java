@@ -5,11 +5,9 @@ import com.proxym_it.healthcarecenter.Repository.PatientRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
-
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
@@ -40,7 +38,7 @@ public class PatientService {
         }
     }
     public byte[] loadCommonProfilePic() throws IOException {
-        Path path = Path.of("C:\\Users\\ASUS\\Desktop\\HealthCareCenterProject\\health-center-backend\\src\\main\\java\\com\\proxym_it\\healthcarecenter\\Util\\CommonProfilePic.png");
+        Path path = Path.of("src/main/resources/static/images/CommonProfilePic.png");
         return Files.readAllBytes(path);
     }
     public byte[] getProfilePic(Long id) {
@@ -59,15 +57,24 @@ public class PatientService {
         }
         return patient;
     }
-    public Patient updateProfile(Long id, Patient newPatient){
+    public Patient updateProfile(Long id, Patient newPatient) {
         Patient patient = patientRepository.findById(id).orElse(null);
-        if(patient != null) {
-            patient.setFullName(newPatient.getFullName());
-            patient.setEmail(newPatient.getEmail());
-            patient.setPhoneNum(newPatient.getPhoneNum());
-            patient.setDateB(newPatient.getDateB());
+        if (patient != null) {
+            if (newPatient.getFullName() != null) {
+                patient.setFullName(newPatient.getFullName());
+            }
+            if (newPatient.getEmail() != null) {
+                patient.setEmail(newPatient.getEmail());
+            }
+            if (newPatient.getPhoneNum() != null) {
+                patient.setPhoneNum(newPatient.getPhoneNum());
+            }
+            if (newPatient.getDateB() != null) {
+                patient.setDateB(newPatient.getDateB());
+            }
             patientRepository.save(patient);
         }
         return patient;
     }
+
 }

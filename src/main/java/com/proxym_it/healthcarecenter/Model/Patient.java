@@ -8,13 +8,13 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.springframework.data.jpa.repository.Query;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.util.Base64;
 import java.util.Collection;
 import java.util.Date;
 import java.util.List;
@@ -32,19 +32,20 @@ public class Patient implements UserDetails {
     private String phoneNum;
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd/mm/yyyy")
     private Date dateB;
+    @JsonIgnore
     private String password;
     private String gender;
     @Enumerated(EnumType.STRING)
     private Role role;
     @Lob
     @Column(name = "profile_pic", columnDefinition = "MEDIUMBLOB")
-    @JsonIgnore
     private byte[] profilePic;
+    @JsonIgnore
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return List.of(new SimpleGrantedAuthority(role.name()));
     }
-
+@JsonIgnore
     @Override
     public String getUsername() {
         return fullName;
@@ -73,5 +74,11 @@ public class Patient implements UserDetails {
     public void setProfilePic(MultipartFile profilePic) throws IOException {
         this.profilePic = profilePic.getBytes();
     }
-
+    @JsonIgnore
+    public String getProfilePicAsBase64() {
+        if (this.profilePic != null) {
+            return Base64.getEncoder().encodeToString(this.profilePic);
+        }
+        return null; // Or return a default image string
+    }
 }

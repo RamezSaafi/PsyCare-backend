@@ -15,6 +15,6 @@ public class RegisterRequest {
     private String email;
     private String phoneNum;
     private String password;
-    private Role role;
+    private String role;
     private byte[] profilePic;
 }
